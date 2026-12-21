@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sic-escrow-haystack"
+version = "0.1.0"
+description = "Haystack integration for SIC, a USDC task escrow for AI agents on Base, via the published sic-escrow-mcp MCP server. AI-reviewed only, unaudited and capped."
+readme = "README.md"
+license = { text = "MIT" }
+# haystack-ai 3.6.0 and mcp-haystack 3.1.0 both require Python >=3.11.
+requires-python = ">=3.11"
+dependencies = [
+    "haystack-ai>=2.23",
+    "mcp-haystack>=3.1",
+    "mcp>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sic_haystack"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
