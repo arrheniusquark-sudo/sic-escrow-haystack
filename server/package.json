@@ -1,0 +1,15 @@
+{
+  "name": "sic-escrow-haystack-server",
+  "private": true,
+  "description": "Pinned, audit-clean local install of the sic-escrow-mcp server for the Haystack integration. The zod override addresses GHSA-mrhx-c7xc-m3w5 in the transitive tree of sic-escrow-mcp@0.1.1.",
+  "dependencies": {
+    "sic-escrow-mcp": "0.1.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "audit": "npm audit"
+  }
+}
