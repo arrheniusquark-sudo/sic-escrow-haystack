@@ -78,7 +78,7 @@ class SicConfig:
     max_task_usdc: str = "5"
     role: str = "readonly"
     private_key: str | None = field(default=None, repr=False)
-    command: tuple[str, ...] = ("npx", "-y", "sic-escrow-mcp")
+    command: tuple[str, ...] = ("npx", "-y", "sic-escrow-mcp@0.1.1")
 
     def __post_init__(self) -> None:
         from .roles import ROLES  # local import: roles imports nothing from config

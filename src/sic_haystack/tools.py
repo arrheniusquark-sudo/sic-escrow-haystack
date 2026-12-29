@@ -4,7 +4,7 @@ Uses Haystack's official MCP integration (``mcp-haystack``):
 
 - ``StdioServerInfo(command=..., args=[...], env={...})`` — the ``SIC_*``
   settings (and, only when writes are enabled, the private key) reach the
-  ``npx -y sic-escrow-mcp`` subprocess via ``SicConfig.server_env()``
+  ``npx -y sic-escrow-mcp@0.1.1`` subprocess via ``SicConfig.server_env()``
   without being set in the agent process environment. Never print or log
   the ``StdioServerInfo`` or the toolset: plain env values appear in
   ``repr``.
@@ -18,7 +18,7 @@ Uses Haystack's official MCP integration (``mcp-haystack``):
 Haystack imports are lazy (inside each factory), so ``config`` / ``roles``
 / ``client`` can be used and tested without Haystack installed.
 
-SIC is only ever called through ``npx -y sic-escrow-mcp``; no contract
+SIC is only ever called through ``npx -y sic-escrow-mcp@0.1.1``; no contract
 code is copied here.
 """
 
@@ -47,7 +47,7 @@ def _resolve(config: SicConfig | None, role: str | None) -> tuple[SicConfig, str
 
 
 def make_server_info(config: SicConfig | None = None) -> Any:
-    """Return a ``StdioServerInfo`` for ``npx -y sic-escrow-mcp`` (stdio).
+    """Return a ``StdioServerInfo`` for ``npx -y sic-escrow-mcp@0.1.1`` (stdio).
 
     The ``SIC_*`` environment is built by ``SicConfig.server_env()``: the
     private key is present only when writes are enabled. Do not print or
