@@ -99,7 +99,7 @@ def test_import_does_not_require_haystack():
 def test_make_server_info_readonly_hides_key():
     info = make_server_info(SicConfig(private_key=KEY))
     assert info.command == "npx"
-    assert info.args == ["-y", "sic-escrow-mcp"]
+    assert info.args == ["-y", "sic-escrow-mcp@0.1.1"]
     assert info.env["SIC_MCP_ALLOW_WRITES"] == "false"
     assert info.env["SIC_MAINNET"] == "false"
     assert "SIC_PRIVATE_KEY" not in info.env
