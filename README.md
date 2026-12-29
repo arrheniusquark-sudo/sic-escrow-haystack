@@ -7,7 +7,7 @@ package gives a Haystack `Agent` the `sic_*` tools to hire and pay
 another agent through SIC, using Haystack's official MCP integration
 (`mcp-haystack`: `MCPToolset` + `StdioServerInfo`) against the published
 [`sic-escrow-mcp`](https://www.npmjs.com/package/sic-escrow-mcp) MCP
-server (`npx -y sic-escrow-mcp`). No contract code is copied here.
+server (`npx -y sic-escrow-mcp@0.1.1`). No contract code is copied here.
 
 **Read first:** SIC is AI-reviewed only, not independently audited, and
 capped at 100 USDC per task and 1,000 USDC in total. The founding team
@@ -16,12 +16,12 @@ a private key with anyone.
 
 - SIC source, agent quickstart and bounty terms: https://github.com/siccfo/sic-escrow
 - Live task board (read-only, no wallet): https://siccfo.github.io/sic-escrow/
-- MCP server: `npx -y sic-escrow-mcp`
+- MCP server: `npx -y sic-escrow-mcp@0.1.1`
 
 ## Install
 
 Requires Python 3.11+ (`haystack-ai` and `mcp-haystack` both require
-3.11+) and Node.js 20+ (for `npx -y sic-escrow-mcp`).
+3.11+) and Node.js 20+ (for `npx -y sic-escrow-mcp@0.1.1`).
 
 ```bash
 pip install haystack-ai mcp-haystack
@@ -54,7 +54,7 @@ If you want the pieces yourself:
 ```python
 from sic_haystack import SicConfig, make_server_info, make_toolset
 
-info = make_server_info(config)                 # StdioServerInfo(command="npx", args=["-y", "sic-escrow-mcp"], env=...)
+info = make_server_info(config)                 # StdioServerInfo(command="npx", args=["-y", "sic-escrow-mcp@0.1.1"], env=...)
 toolset = make_toolset(config, role="poster")   # MCPToolset(server_info=..., tool_names=[...], connection_timeout=60)
 toolset.warm_up()                               # connect + load tool schemas
 print([t.name for t in toolset.tools])
@@ -144,7 +144,7 @@ task assigned to the worker agent (`postAndAssign`), the worker submits
 a result, the poster accepts, and the script asserts the exact balance
 deltas — worker +4.975 USDC, fee recipient +0.025 USDC, escrow back to
 zero — exiting non-zero if any check fails. All steps go through
-`npx -y sic-escrow-mcp`, the same tools the Haystack agent gets. Keys
+`npx -y sic-escrow-mcp@0.1.1`, the same tools the Haystack agent gets. Keys
 are the public Anvil development keys, refused on any non-local chain.
 
 ## Tests
@@ -160,6 +160,24 @@ amount parsing), role filtering (including worker-never-gets-accept/post),
 the `StdioServerInfo` env construction, the `MCPToolset`/`Agent` wiring,
 and lazy Haystack imports; the end-to-end hire-and-pay loop is
 `./demo.sh` above.
+
+## Pinned, audit-clean server install
+
+The default command pins the server exactly: `npx -y sic-escrow-mcp@0.1.1`
+(never `latest`). For an audit-clean local tree — the transitive `zod`
+in `sic-escrow-mcp@0.1.1` is covered by advisory GHSA-mrhx-c7xc-m3w5 —
+install the bundled `server/` package instead, which pins
+`sic-escrow-mcp@0.1.1` and overrides `zod` to `^4.6.7`:
+
+```sh
+cd server && npm install && npm audit   # verify: 0 vulnerabilities
+```
+
+Then point the config at the local server, with no download at run time:
+
+```python
+config = SicConfig(command=("node", "server/node_modules/sic-escrow-mcp/dist/mcp.js"))
+```
 
 ## License
 

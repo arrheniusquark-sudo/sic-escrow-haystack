@@ -3,7 +3,7 @@
 Poster agent posts a 5 USDC task assigned to the worker agent, the worker
 submits a result, the poster accepts, and the worker is paid 4.975 USDC
 (5 minus the 0.50% protocol fee). Every step goes through the published
-``sic-escrow-mcp`` server (``npx -y sic-escrow-mcp``) — the same sic_* tools
+``sic-escrow-mcp`` server (``npx -y sic-escrow-mcp@0.1.1``) — the same sic_* tools
 a Haystack agent receives from ``make_toolset()`` / ``make_agent()``.
 
 Run it with ./demo.sh, which starts local Anvil, deploys MockUSDC +

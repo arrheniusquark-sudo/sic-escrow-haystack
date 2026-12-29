@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-command local demo: Anvil + MockUSDC/SICEscrow (sic-escrow DeployLocal
-# flow) + two-agent hire-and-pay loop through npx -y sic-escrow-mcp.
+# flow) + two-agent hire-and-pay loop through npx -y sic-escrow-mcp@0.1.1.
 # Keys below are the public Anvil development accounts; local chain only,
 # no real funds. Requires: Foundry (forge/anvil/cast), Node 20+, Python 3.11+.
 set -euo pipefail
